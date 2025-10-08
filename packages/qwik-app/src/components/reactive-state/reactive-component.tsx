@@ -1,9 +1,11 @@
-import { component$ } from "@builder.io/qwik";
+import { component$, useSignal } from "@builder.io/qwik";
 
 export type ReactiveComponentProps = { state: { count: number } };
 export const ReactiveComponent = component$(
   ({ state }: ReactiveComponentProps) => {
-    return (
+    const value = useSignal('');
+    
+    return ( 
       <div>
         {state?.count}
         <button
@@ -11,6 +13,7 @@ export const ReactiveComponent = component$(
         >
           increase
         </button>
+        <input bind:value={value}/>
       </div>
     );
   },
